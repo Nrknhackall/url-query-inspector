@@ -32,6 +32,11 @@ class QueryTests(unittest.TestCase):
         result = inspect_query("https://example.test/?a=1#?b=2")
         self.assertEqual([(item["key"], item["value"]) for item in result["parameters"]], [("a", "1")])
 
+    def test_invalid_url_authority_reports_error_without_losing_query(self):
+        result = inspect_query("https://[invalid/?q=1")
+        self.assertIn("urlParseError", result)
+        self.assertEqual([(item["key"], item["value"]) for item in result["parameters"]], [("q", "1")])
+
     def test_empty_query(self):
         self.assertEqual(inspect_query("")["parameters"], [])
 

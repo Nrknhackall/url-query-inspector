@@ -15,6 +15,7 @@ py url_query_inspector.py "name=&flag"
 ```
 
 Form-style decoding treats `+` as a space. Parameter order and duplicates are preserved. Invalid UTF-8 escapes decode with replacement characters, while malformed percent markers are reported by character offset within the query.
+Malformed URL authorities are reported as `urlParseError`; if a query delimiter is present, its query parameters are still inspected.
 
 ## Tests
 
