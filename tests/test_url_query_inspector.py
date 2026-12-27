@@ -11,6 +11,14 @@ class QueryTests(unittest.TestCase):
     def test_raw_query(self):
         self.assertEqual(inspect_query("a=1&b=2")["parameters"][0]["value"], "1")
 
+    def test_raw_query_keeps_question_marks_inside_the_query(self):
+        result = inspect_query("a?b=1")
+        self.assertEqual([(item["key"], item["value"]) for item in result["parameters"]], [("a?b", "1")])
+
+    def test_prefixed_raw_query_keeps_later_question_marks(self):
+        result = inspect_query("?a?b=1")
+        self.assertEqual([(item["key"], item["value"]) for item in result["parameters"]], [("a?b", "1")])
+
     def test_duplicate_keys(self):
         result = inspect_query("?x=1&x=2")
         self.assertEqual(result["duplicateKeys"], ["x"])

@@ -20,7 +20,10 @@ def inspect_query(value: str) -> dict[str, object]:
         parse_error = str(exc)
         query = value.partition("?")[2].partition("#")[0] if "?" in value else ""
     else:
-        query = parsed.query if (parsed.scheme or parsed.netloc or "?" in value) else value
+        if parsed.scheme or parsed.netloc or value.startswith("?"):
+            query = parsed.query
+        else:
+            query = value
     pairs = parse_qsl(query, keep_blank_values=True, encoding="utf-8", errors="replace")
     counts = Counter(key for key, _ in pairs)
     result = {
